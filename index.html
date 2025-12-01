@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="css/style.css" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Restaurante & Marmitaria KatiusiA</title>
+  </head>
+  <body>
+    <header>
+      <h1>
+        <span style="font-size: 100px">&#127869;</span> Restaurante & Marmitaria
+        <span>KatiusiA</span>
+      </h1>
+      <p>Faça seu pedido online</p>
+    </header>
+
+    <div class="tabs-container">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="filterMenu('comidas')">
+          <span style="font-size: 20px">&#127869;</span> Comidas
+        </button>
+        <button class="tab-btn" onclick="filterMenu('bebidas')">
+          🥤 Bebidas
+        </button>
+      </div>
+    </div>
+
+    <div class="menu-container" id="menu"></div>
+
+    <div class="cart-bar" id="cart-bar">
+      <div class="cart-info">
+        <span class="cart-count" id="cart-count">0 itens adicionados</span>
+        <span class="cart-total" id="cart-total">R$ 0,00</span>
+      </div>
+      <button class="finish-btn" onclick="openModal()">Ver Pedido</button>
+    </div>
+
+    <div class="modal-overlay" id="checkout-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Finalizar Pedido</h2>
+          <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+
+        <div id="cart-items-list" class="cart-items-list"></div>
+
+        <div class="form-group">
+          <label>Seu Nome</label>
+          <input
+            type="text"
+            id="client-name"
+            placeholder="Digite seu nome..."
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Endereço / Observações</label>
+          <textarea
+            id="client-address"
+            rows="3"
+            placeholder="Rua, Número, Bairro..."
+          ></textarea>
+          <small style="color: #2ed573; font-size: 0.8rem;">
+            ✨ Seus dados ficarão salvos para o próximo pedido.
+          </small>
+
+          <div class="form-group">
+            <label>Tipo de Entrega</label>
+            <div class="delivery-options">
+                <label>
+                    <input type="radio" name="delivery-type" value="entrega" checked onclick="updateTotalModal()"> 
+                    🛵 Entrega (+ R$ 5,00)
+                </label>
+                <label>
+                    <input type="radio" name="delivery-type" value="retirada" onclick="updateTotalModal()"> 
+                    🥡 Retirada no Balcão (Grátis)
+                </label>
+            </div>
+        </div>
+        </div>
+
+        <div class="form-group">
+          <label>Pagamento</label>
+          <select id="payment-method">
+            <option value="Pix">Pix</option>
+            <option value="Cartão de Crédito">Cartão de Crédito</option>
+            <option value="Cartão de Débito">Cartão de Débito</option>
+            <option value="Dinheiro">Dinheiro</option>
+          </select>
+        </div>
+
+        <button class="btn-confirm" onclick="sendOrder()">
+          Enviar Pedido no WhatsApp
+        </button>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
